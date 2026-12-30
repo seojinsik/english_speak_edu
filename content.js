@@ -8,6 +8,8 @@
  * [자주 쓰는 말을 쉽게 넣고 싶다면] 앱 ⚙️설정 → "✏️ 우리 아이 말"에서 폰으로 바로 추가할 수 있어요.
  */
 const P=(en,ko,e,pr)=>({en,ko,e,pr});
+// 그림이 있는 문장: PP("그림이름","영어","뜻","이모지")  (그림은 pics.js)
+const PP=(pic,en,ko,e,pr)=>Object.assign(P(en,ko,e,pr),{pic});
 const W_BEGINNER=[
 {id:'kid',kid:true,icon:'⭐',name:'우리 아이 말',desc:'로블록스·몽치치·강아지 고양이, 우리가 자주 하는 말',bg:'#fef9c3',
  phrases:[P("Mom, let's play Roblox!","엄마, 로블록스 같이 해요!","🎮"),P("Play with me, please!","나랑 같이 해요!","🤝"),P("Can I have more phone time?","휴대폰 시간 더 주세요.","📱"),P("Five more minutes, please.","5분만 더요.","⏰"),P("Look at my character!","내 캐릭터 봐요!","🧍"),P("I'm so close!","거의 다 왔어요!","🏁"),P("That's so fun!","너무 재밌어요!","🤩"),P("I'm done. Thank you!","다 했어요. 고마워요!","✅"),
@@ -22,6 +24,15 @@ const W_BEGINNER=[
   [['me',"Mom, I love Monchhichi!","엄마, 나 몽치치 좋아해요!"],['you',"Me too! He's so cute.","엄마도! 정말 귀엽지."],['me',"Let's play with Monchhichi!","몽치치랑 놀자요!"],['you',"Okay! Let's play!","좋아! 놀자!"],['me',"Look at my Monchhichi!","내 몽치치 봐요!"],['you',"He's so fluffy!","정말 복슬복슬하네!"]]],
  missions:[`엄마·아빠에게 "Let's play Roblox!" 하고 같이 게임하자고 말하기`,`휴대폰을 더 하고 싶을 때 "Five more minutes, please." 말하기`,`게임이 끝나면 "I'm done. Thank you!" 말하고 끄기`,
   `강아지나 고양이를 보면 "Look, a puppy!" / "Look, a kitty!" 말하기`,`몽치치 인형·그림을 보여주며 "I love Monchhichi!" 말하기`,`동물 인형을 쓰다듬으며 "He's so soft!" 말하기`]},
+
+// open:true = 항상 열려 있고, 다른 월드의 잠금 순서에 영향을 주지 않아요
+{id:'buddies',open:true,pic:'trio',icon:'🌱',name:'작고 귀여운 친구들',desc:'솜이·콩이·별이와 함께하는 네 가지 작은 이야기',bg:'#dcfce7',
+ phrases:[PP('hungry',"I'm so hungry!","너무 배고파!","🤤"),PP('eat',"Let's eat together!","같이 먹자!","🥞"),PP('scared',"I'm scared.","무서워.","😨"),PP('comfort',"It's okay. Don't cry.","괜찮아. 울지 마.","🤗"),PP('cheer',"You can do it!","넌 할 수 있어!","💪"),PP('didit',"We did it!","우리가 해냈어!","🎉"),PP('stay',"Stay with me.","내 옆에 있어 줘.","💞"),PP('dreams',"Sweet dreams!","좋은 꿈 꿔!","🌙")],
+ patterns:[{en:"Let's ___ together!",ko:"같이 ___!",slots:[P("eat","먹자","🥞"),P("play","놀자","🤸"),P("sing","노래하자","🎤"),P("dance","춤추자","💃")]},
+  {en:"Don't be ___.",ko:"___ 마.",slots:[P("scared","무서워하지","😨"),P("sad","슬퍼하지","😢"),P("shy","부끄러워하지","😳"),P("mad","화내지","😠")]}],
+ dialogs:[[['you',"What's wrong, {EN}?","왜 그래, {KO야}?"],['me',"I'm so hungry!","너무 배고파!"],['you',"Me too! Let's eat together!","나도! 같이 먹자!"],['me',"Wow! It's so yummy!","우와! 진짜 맛있어!"],['you',"Are you happy now?","이제 기분 좋아?"],['me',"Yes! I'm so happy!","응! 정말 행복해!"]],
+  [['me',"It's so dark. I'm scared.","너무 깜깜해. 무서워."],['you',"It's okay. Don't cry.","괜찮아. 울지 마."],['me',"Stay with me.","내 옆에 있어 줘."],['you',"Sure! You can do it!","그럼! 넌 할 수 있어!"],['me',"Look! We did it!","봐! 우리가 해냈어!"],['you',"Good job! Sweet dreams, {EN}!","잘했어! 좋은 꿈 꿔, {KO야}!"]]],
+ missions:[`간식 먹을 때 "Let's eat together!" 말하기`,`힘들어하는 가족에게 "You can do it!" 응원하기`,`잘 때 가족에게 "Sweet dreams!" 말하기`]},
 
 {id:'home',icon:'🏠',name:'우리 집',desc:'아침부터 잠들기 전까지',bg:'#e0f2fe',
  phrases:[P("Good morning!","좋은 아침!","☀️"),P("I'm sleepy.","졸려요.","😪"),P("I'm ready.","준비됐어요.","🙌"),P("Where is my bag?","내 가방 어디 있어요?","🎒"),P("I can't find it.","못 찾겠어요.","🔍"),P("I'm home!","다녀왔습니다!","🏡"),P("I'm going to bed.","이제 자러 갈게요.","🛏️"),P("Good night!","잘 자요!","🌙")],
